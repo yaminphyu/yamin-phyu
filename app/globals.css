@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* Design tokens. Light is the default; data-theme="dark" and data-accent switch them. */
+:root {
+  --a1: #d6247f; --a2: #ff86c4;
+  --b1: #6d45e8; --b2: #b9a2ff;
+  --bg: #fbf3ff; --surface: #ffffff; --ink: #2a1840; --muted: #6b5a85;
+  --line: #e6d6f5; --tint: #f6e4fb;
+  --a: var(--a1); --b: var(--b1); --on-a: #ffffff;
+  --code-bg: #2a1840; --code-ink: #f3e9ff; --code-dim: #9d88bd;
+  color-scheme: light;
+}
+[data-accent="lavender"] { --a1: #6d45e8; --a2: #b9a2ff; --b1: #d6247f; --b2: #ff86c4; }
+[data-accent="mint"] { --a1: #0b8f73; --a2: #5eead4; --b1: #d6247f; --b2: #ff86c4; }
+[data-theme="dark"] {
+  --bg: #170e26; --surface: #241638; --ink: #f6edff; --muted: #b5a3d1;
+  --line: #3a2756; --tint: #2f1d4a;
+  --a: var(--a2); --b: var(--b2); --on-a: #170e26; --code-bg: #0f0819;
+  color-scheme: dark;
+}
+
+/* Tokens become Tailwind utilities: bg-bg, text-ink, border-line, text-a, font-head ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-a: var(--a);
+  --color-b: var(--b);
+  --color-on-a: var(--on-a);
+  --color-code: var(--code-bg);
+  --color-code-ink: var(--code-ink);
+  --color-code-dim: var(--code-dim);
+  --font-head: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-figtree), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Animations: use with motion-safe:animate-rise etc. */
+@theme {
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-enter-float: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards, float 6s ease-in-out 1.2s infinite;
+  --animate-twinkle: twinkle 3.8s ease-in-out infinite;
+  --animate-show: show 0.01s forwards;
+  --animate-blink: blink 1s steps(2) infinite;
+  --animate-ping-soft: ping-soft 2.4s ease-out infinite;
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @keyframes twinkle { 50% { transform: scale(0.55) rotate(25deg); opacity: 0.55; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes ping-soft {
+    from { box-shadow: 0 0 0 4px var(--tint); }
+    to { box-shadow: 0 0 0 12px transparent; }
+  }
+}
+
+@layer base {
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  :focus-visible { outline: 3px solid var(--b); outline-offset: 3px; border-radius: 6px; }
+}
+
+
+@keyframes wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+
+  15% {
+    transform: rotate(14deg);
+  }
+
+  30% {
+    transform: rotate(-8deg);
+  }
+
+  45% {
+    transform: rotate(14deg);
+  }
+
+  60% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave {
+    animation: none;
+  }
+}
+
+/* @keyframes wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+
+  15% {
+    transform: rotate(14deg);
+  }
+
+  30% {
+    transform: rotate(-8deg);
+  }
+
+  45% {
+    transform: rotate(14deg);
+  }
+
+  60% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave {
+    animation: none;
+  }
+} */
+
+/* Responsive safety: prevent accidental horizontal page scrolling. */
+html {
+  scroll-padding-top: 1rem;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 380px) {
+  body {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
