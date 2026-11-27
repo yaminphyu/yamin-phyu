@@ -5,16 +5,39 @@ export default function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const update = () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      if (ref.current) ref.current.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const progress =
+        scrollHeight > 0
+          ? window.scrollY / scrollHeight
+          : 0;
+
+      if (ref.current) {
+        ref.current.style.transform = `scaleX(${progress})`;
+      }
     };
+
     update();
-    addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
-    return () => { removeEventListener("scroll", update); removeEventListener("resize", update); };
+
+    window.addEventListener("scroll", update, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", update);
+
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
+
   return (
-    <div ref={ref} aria-hidden style={{ transform: "scaleX(0)" }}
-      className="pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top,0px)] z-50 h-1 origin-left bg-a motion-reduce:hidden" />
+    <div
+      ref={ref}
+      aria-hidden="true"
+      style={{ transform: "scaleX(0)" }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-60 h-1 origin-left bg-a motion-reduce:hidden"
+    />
   );
 }

@@ -137,6 +137,8 @@
 html {
   scroll-padding-top: 1rem;
   overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {

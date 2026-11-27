@@ -1,3 +1,4 @@
+
 import ScrollProgress from "@/components/ScrollProgress";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -7,23 +8,29 @@ import Experience from "@/components/Experience";
 import Work from "@/components/Work";
 import Contact from "@/components/Contact";
 import { profile } from "@/lib/content";
+import BackToTop from "@/components/BackToTop";
 
 const link = "hover:text-a hover:underline";
-const ext = (href: string) => (href === "#" ? {} : { target: "_blank", rel: "noreferrer" });
+const ext = (href: string) =>
+  href === "#"
+    ? {}
+    : { target: "_blank", rel: "noreferrer" };
 
 export default function Home() {
   return (
     <>
       <ScrollProgress />
-      <div className="mx-auto w-full max-w-360 min-w-0 px-4 sm:px-6 md:px-8 xl:px-12 2xl:px-16">
-        <Header />
+      <BackToTop />
+      <Header />
+      {/* Main Portfolio Content */}
+      <div className="mx-auto w-full max-w-360 min-w-0 px-4 pt-24 sm:px-6 sm:pt-28 md:px-8 xl:px-12 2xl:px-16">
         <main>
           <Hero />
           <About />
           <Skills />
           <Experience />
           <Work />
-          <Contact />
+          {/* <Contact /> */}
         </main>
         <footer className="flex min-w-0 flex-col items-start justify-between gap-4 border-t border-line pb-10 pt-6 text-sm text-muted sm:flex-row sm:flex-wrap sm:items-center sm:pb-12 sm:text-[.95rem]">
           <p>

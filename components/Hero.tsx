@@ -1,4 +1,4 @@
-import { FaArrowUpRightDots, FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { FaArrowUpRightDots, FaGithub, FaLinkedin, FaDownload } from "react-icons/fa6";
 
 import Sparkle from "./Sparkle";
 import CodeWindow from "./CodeWindow";
@@ -46,11 +46,30 @@ export default function Hero() {
             <FaArrowUpRightDots size={17} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </a>
           <a
+            href="/YaminPhyu-Resume.pdf"
+            download="Yamin-Phyu-Resume.pdf"
+            className="
+              inline-flex items-center justify-center gap-2
+              rounded-full border border-line
+              px-6 py-3
+              font-semibold
+              text-ink
+              transition-all duration-300
+              hover:-translate-y-1
+              hover:border-a
+              hover:bg-a
+              hover:text-white
+            "
+          >
+            <FaDownload size={15} />
+            Download Resume
+          </a>
+          {/* <a
             href="#contact"
             className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-line bg-surface px-5 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-a sm:px-6 sm:text-base"
           >
             Contact Me
-          </a>
+          </a> */}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 motion-safe:animate-rise [animation-delay:.32s]">

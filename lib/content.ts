@@ -5,7 +5,7 @@ export const profile = {
   headline: "Yamin Phyu",
   intro: "I turn ideas into engaging digital experiences. Passionate about building intuitive, responsive, and high-performance web applications that make a difference.",
   photo: "",
-  resume: "/resume.pdf",
+  resume: "/YaminPhyu-Resume.pdf",
   github: "https://github.com/yaminphyu",
   linkedin: "https://www.linkedin.com/in/yamin-phyu-982192197/",
 };
@@ -78,15 +78,15 @@ export const projects: Project[] = [
     live: "https://vege-web.vercel.app/",
     github: "https://github.com/yaminphyu/vege-web",
   },
-  {
-    title: "Admin Dashboard",
-    status: "In progress",
-    description:
-      "A modern admin dashboard UI currently under development, focusing on reusable components and responsive dashboard layouts.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "REST API"],
-    live: "https://ymp-admin-dashboard.vercel.app/",
-    github: "https://github.com/yaminphyu/ecme-admin-dashboard",
-  },
+  // {
+  //   title: "Admin Dashboard",
+  //   status: "In progress",
+  //   description:
+  //     "A modern admin dashboard UI currently under development, focusing on reusable components and responsive dashboard layouts.",
+  //   stack: ["Next.js", "TypeScript", "Tailwind CSS", "REST API"],
+  //   live: "https://ymp-admin-dashboard.vercel.app/",
+  //   github: "https://github.com/yaminphyu/ecme-admin-dashboard",
+  // },
 ];
 
 export const skills = [
